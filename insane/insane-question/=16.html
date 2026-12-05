@@ -12,7 +12,345 @@
         overflow: hidden;
         box-sizing: border-box;
       }
-</style>
-<body>
+      body {
+        background: #f0f2f5;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        text-decoration: none;
+      }
+
+      body::-webkit-scrollbar {
+        display: none;
+      }
+      video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        min-width: 100%;
+        min-height: 100%;
+        z-index: -1;
+      }
+      .container {
+        width: 600px;
+        height: 200px;
+        position: absolute;
+        background-color: rgba(255, 255, 255, 0.4);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -100%);
+        border: 4px solid rgba(0, 0, 0);
+        border-radius: 50px;
+        overflow: auto;
+      }
+      .container::-webkit-scrollbar {
+        display: none;
+      }
+      .container-box {
+        text-align: center;
+      }
+      #description-help-header {
+        text-align: center;
+        padding-inline: 25px;
+        padding-block: 10px;
+        padding-top: 14%;
+        font-size: 24px;
+        font-weight: bolder;
+        opacity: 1;
+      }
+      @keyframes questionanimation {
+        0%, 99.72% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .bold {
+        font-weight: bolder;
+      }
+      /* Randomized button positions */
+      #option-a  {
+        background-color: rgba(255, 165, 0, 1);
+        font-size: 14px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(-140%, -150%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 1;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+      #option-a:active {
+        background-color: rgba(255, 165, 100, 1);
+        color: rgb(205, 205, 205);
+      }
+      #option-b  {
+        background-color: rgba(255, 0, 0, 1);
+        font-size: 20px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(-140%, -350%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 1;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+      #option-b:active {
+        background-color: rgba(255, 0, 100, 1);
+        color: rgb(205, 205, 205);
+      }
+      #option-c  {
+        background-color: rgba(0, 255, 0, 1);
+        font-size: 20px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(40%, -350%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 1;
+        animation: 5s upfade ease forwards 0s, 0.5s fadescout ease forwards 5.5s;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+      #option-c:active {
+        background-color: rgba(100, 255, 100, 1);
+        color: rgb(205, 205, 205);
+      }
+      #option-d  {
+        background-color: rgba(0, 0, 255, 1);
+        font-size: 20px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(40%, -150%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 1;
+        animation: 5s upfade ease forwards 0s, 0.5s fadescout ease forwards 5.5s;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+      #option-d:active {
+        background-color: rgba(0, 255, 255, 1);
+        color: rgb(205, 205, 205);
+      }
+      #main-menu  {
+        background-color: rgba(255, 0, 0, 1);
+        font-size: 20px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(-140%, -250%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 1;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+      #main-menu:active {
+        background-color: rgba(255, 0, 100, 1);
+        color: rgb(205, 205, 205);
+      }
+      #restart  {
+        background-color: rgba(255, 165, 0, 1);
+        font-size: 20px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(40%, -250%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 1;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+      #restart:active {
+        background-color: rgba(255, 165, 100, 1);
+        color: rgb(205, 205, 205);
+      }
+      #alert {
+        font-weight: bolder;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, 100%);
+        font-size: 20px;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        position: absolute;
+        -webkit-text-stroke: .3px;
+        -webkit-text-stroke-color: rgb(255, 255, 255);
+        white-space: nowrap;
+      }
+      #great-alert {
+        font-weight: bolder;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, 150%);
+        font-size: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        -webkit-text-stroke: .3px;
+        -webkit-text-stroke-color: rgb(255, 255, 255);
+        position: absolute;
+      }
+      /* Updated CSS logic to handle correct answer in any position */
+      #option-a.correct:focus ~ #great-alert,
+      #option-b.correct:focus ~ #great-alert,
+      #option-c.correct:focus ~ #great-alert,
+      #option-d.correct:focus ~ #great-alert {
+        opacity: 1;
+      }
+      #option-a.correct:focus ~ #correct-main-menu,
+      #option-b.correct:focus ~ #correct-main-menu,
+      #option-c.correct:focus ~ #correct-main-menu,
+      #option-d.correct:focus ~ #correct-main-menu {
+        opacity: 1;
+      }
+      #option-a.correct:focus ~ #next-level,
+      #option-b.correct:focus ~ #next-level,
+      #option-c.correct:focus ~ #next-level,
+      #option-d.correct:focus ~ #next-level {
+        opacity: 1;
+      }
+      #option-a.correct:focus,
+      #option-b.correct:focus,
+      #option-c.correct:focus,
+      #option-d.correct:focus {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #option-a.correct:focus ~ #option-b,
+      #option-a.correct:focus ~ #option-c,
+      #option-a.correct:focus ~ #option-d,
+      #option-b.correct:focus ~ #option-a,
+      #option-b.correct:focus ~ #option-c,
+      #option-b.correct:focus ~ #option-d,
+      #option-c.correct:focus ~ #option-a,
+      #option-c.correct:focus ~ #option-b,
+      #option-c.correct:focus ~ #option-d,
+      #option-d.correct:focus ~ #option-a,
+      #option-d.correct:focus ~ #option-b,
+      #option-d.correct:focus ~ #option-c {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #correct-main-menu  {
+        background-color: rgba(255, 0, 0, 1);
+        font-size: 20px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(-140%, -250%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 0;
+        cursor: pointer;
+      }
+      #correct-main-menu:active {
+        background-color: rgba(255, 0, 100, 1);
+        color: rgb(205, 205, 205);
+      }
+      #next-level  {
+        background-color: rgba(0, 255, 0, 1);
+        font-size: 20px;
+        width: 200px;
+        height: 50px;
+        top: 90%;
+        left: 50%;
+        transform: translate(40%, -250%);
+        position: absolute;
+        font-weight: bolder;
+        border-radius: 5px;
+        color: rgb(255, 255, 255);
+        opacity: 0;
+        cursor: pointer;
+      }
+      #next-level:active {
+        background-color: rgba(100, 255, 100, 1);
+        color: rgb(205, 205, 205);
+      }
+      /* Perbaikan: setelah jawaban benar, kondisi dikunci lewat class pada body supaya opsi tidak muncul lagi walau fokus berpindah */
+      #correct-main-menu,
+      #next-level {
+        pointer-events: none;
+      }
+      body.answered #option-a,
+      body.answered #option-b,
+      body.answered #option-c,
+      body.answered #option-d {
+        opacity: 0;
+        pointer-events: none;
+      }
+      body.answered #great-alert,
+      body.answered #correct-main-menu,
+      body.answered #next-level {
+        opacity: 1;
+        pointer-events: auto;
+      }
+  </style>
+  <body spellcheck="false">
+        <video autoplay muted loop>
+          <source src="../../f94e4092a1b9a4129bb575bf54a88f63ba1cd3d2682777761aa1cd7ca2a69fa8.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+          <track
+            label="Indonesia"
+            kind="captions"
+            srclang="id"
+            src="f94e4092a1b9a4129bb575bf54a88f63ba1cd3d2682777761aa1cd7ca2a69fa8-id.vtt"
+            default
+          />
+        </video>
+        <div class="container">
+            <div class="container-box">
+              <!-- <div class="logo-game-title">
+                <img src="../6f727179f381b97312c97984e48b99d00bae52213a0b310c6ddefbdbcf8e3946.png" class="logo-game" alt="logo" draggable="false" />
+              </div>
+              <div class="judul-game">𝒬𝓊𝒾𝓏𝒯𝑒𝒸𝒽</div> -->
+              <h1 id="description-help-header" class="description-help-header" tabindex="0">
+                Pergantian musim di bumi terutama disebabkan oleh ...
+              </h1>
+            </div>
+          </div>
+    <div class="loader"></div>
+    <!-- Jawaban yang benar di posisi A -->
+    <button id="option-a" class="correct" onclick="document.body.className='answered'">sumbu bumi yang miring saat bumi berevolusi mengelilingi matahari</button>
+    <button id="option-b" class="wrong" onclick="window.location.href='./=16=false.html'">terjadinya gerhana matahari dan bulan setiap tahun</button>
+    <button id="option-c" class="wrong" onclick="window.location.href='./=16=false.html'">perubahan jarak bumi-matahari yang sangat besar sepanjang tahun</button>
+    <button id="option-d" class="wrong" onclick="window.location.href='./=16=false.html'">perubahan kecepatan rotasi bumi pada setiap musim</button>
+    <!-- <button id="main-menu" class="main-menu" onclick="window.location.href='../../index.html'">Main Menu</button>
+    <button id="restart" class="restart">Restart</button> -->
+    <!-- <h1 id="alert" class="alert">Unfortunately, your score is 0%.</h1> -->
+    <button id="correct-main-menu" class="correct-main-menu" onclick="window.location.href='../../index.html'">Main Menu</button>
+    <button id="next-level" class="next-level"  onclick="window.location.href='./=17.html'">Next Level</button>
+    <h1 id="great-alert" class="great-alert">Correct, the answer is sumbu bumi yang miring saat bumi berevolusi mengelilingi matahari</h1>
 </body>
 </html>
