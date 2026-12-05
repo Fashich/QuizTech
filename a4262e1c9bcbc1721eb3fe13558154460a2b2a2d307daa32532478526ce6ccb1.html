@@ -101,6 +101,82 @@
         padding-inline: 25px;
         padding-block: 10px;
       }
+      .headline {
+        text-align: center;
+        font-size: 26px;
+        font-weight: bolder;
+        line-height: 1.2;
+        padding-inline: 25px;
+        padding-top: 25%;
+        -webkit-text-stroke: 0.5px;
+        -webkit-text-stroke-color: rgb(0, 0, 0);
+      }
+      .hint {
+        text-align: center;
+        font-size: 13px;
+        font-weight: bold;
+        padding-block: 6px;
+        animation: turun 1.2s ease-in-out infinite;
+      }
+      .judul-bagian {
+        text-align: center;
+        font-size: 18px;
+        font-weight: bolder;
+        padding-top: 14px;
+        padding-bottom: 4px;
+      }
+      .teks {
+        text-align: center;
+        padding-inline: 30px;
+        padding-block: 6px;
+        font-weight: bold;
+      }
+      .penutup {
+        text-align: center;
+        font-size: 20px;
+        font-weight: bolder;
+        padding-inline: 25px;
+        padding-block: 16px;
+      }
+      @keyframes turun {
+        0%, 100% { transform: translateY(0); opacity: 0.6; }
+        50% { transform: translateY(5px); opacity: 1; }
+      }
+      @keyframes naik {
+        0% { transform: translateY(25px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+      }
+      .stat-box {
+        display: flex;
+        gap: 10px;
+        padding-inline: 25px;
+        padding-block: 12px;
+      }
+      .stat {
+        flex: 1;
+        border: 3px solid rgb(0, 0, 0);
+        border-radius: 15px;
+        background-color: rgba(255, 255, 255, 0.55);
+        padding-block: 10px;
+        text-align: center;
+        animation: naik 0.6s ease both;
+      }
+      .stat:nth-child(1) { animation-delay: 0.1s; }
+      .stat:nth-child(2) { animation-delay: 0.25s; }
+      .stat:nth-child(3) { animation-delay: 0.4s; }
+      .stat-angka {
+        font-size: 36px;
+        font-weight: bolder;
+        -webkit-text-stroke: 0.5px;
+        -webkit-text-stroke-color: rgb(0, 0, 0);
+      }
+      .stat-label {
+        font-size: 14px;
+        font-weight: bold;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .demo-benar, .demo-benar::after, .demo-salah, .level-insane, .stat, .nama, .hint { animation: none !important; }
+      }
       .back {
         background-color: rgba(105, 115, 5, 1);
         font-size: 20px;
@@ -137,24 +213,17 @@
           <img src="6f727179f381b97312c97984e48b99d00bae52213a0b310c6ddefbdbcf8e3946.png" class="logo-game" alt="logo" draggable="false" />
         </div>
         <div class="judul-game">𝒬𝓊𝒾𝓏𝒯𝑒𝒸𝒽</div>
-        <p class="description-about-header">
-          QuizTech adalah game kuis berbasis web yang dibuat untuk melatih kemampuan berpikir lewat soal pilihan ganda.
-        </p>
-        <p class="description-about">
-          Game ini memiliki 450 soal yang terbagi dalam tiga jenjang pendidikan dan tiga tingkat kesulitan, masing-masing 50 soal.
-        </p>
-        <p class="description-about">
-          Topik soal meliputi Matematika, IPA, IPS, Bahasa Indonesia, PPKn, Bahasa Inggris, serta pengetahuan umum dan teknologi.
-        </p>
-        <p class="description-about">
-          Setiap soal dirancang agar bisa dinalar, bukan sekadar dihafal. Posisi jawaban benar diacak supaya tidak mudah ditebak.
-        </p>
-        <p class="description-about">
-          QuizTech berjalan sepenuhnya di browser sebagai halaman statis, tanpa perlu instalasi dan tanpa akun.
-        </p>
-        <p class="description-about-footer">
-          Terima kasih sudah bermain, semoga QuizTech bermanfaat.
-        </p>
+        <h1 class="headline">Kuis yang menguji nalar, bukan hafalan.</h1>
+        <p class="hint">▼ geser ke bawah</p>
+        <div class="stat-box">
+          <div class="stat"><div class="stat-angka">450</div><div class="stat-label">Soal</div></div>
+          <div class="stat"><div class="stat-angka">3</div><div class="stat-label">Jenjang</div></div>
+          <div class="stat"><div class="stat-angka">3</div><div class="stat-label">Level</div></div>
+        </div>
+        <p class="teks">Dari Matematika, IPA, IPS, Bahasa Indonesia, PPKn, sampai Bahasa Inggris. Setiap soal dirancang supaya bisa dinalar, bukan ditebak.</p>
+        <p class="teks">Posisi jawaban benar diacak, jadi pola tebakan tidak akan menyelamatkanmu.</p>
+        <p class="teks">Semua berjalan di browser. Tanpa akun, tanpa instal, langsung main.</p>
+        <p class="penutup">Berani sampai Insane?</p>
       </div>
     </div>
     <button class="back" onclick="window.history.go(-1)">Back</button>
