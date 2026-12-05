@@ -401,7 +401,162 @@
           animation: none !important;
         }
       }
-  </style>
+  
+      /* ===== Loading bar tipis di atas layar (CSS murni) ===== */
+      .intro-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        z-index: 9999;
+        pointer-events: none;
+        animation: introkeluar 0.3s ease forwards 0.75s;
+      }
+      .intro-loader::before {
+        content: "";
+        display: block;
+        width: 0;
+        height: 100%;
+        background-image: linear-gradient(90deg, #ff8c00, #ffd700, #00ff55);
+        box-shadow: 0 0 8px rgb(255, 215, 0);
+        animation: introisi 0.7s ease-out forwards;
+      }
+      @keyframes introisi {
+        from { width: 0; }
+        to { width: 100%; }
+      }
+      @keyframes introkeluar {
+        0% { opacity: 1; visibility: visible; }
+        99% { opacity: 0; visibility: visible; }
+        100% { opacity: 0; visibility: hidden; }
+      }
+
+      /* ===== Responsif: tombol ikut kotak soal, ukuran teks mengikuti panjang jawaban ===== */
+      #option-a,
+      #option-b,
+      #option-c,
+      #option-d,
+      #main-menu,
+      #restart,
+      #correct-main-menu,
+      #next-level {
+        top: calc(50% + 240px);
+        width: 250px;
+        height: 60px;
+        line-height: 1.15;
+        padding: 2px 8px;
+      }
+      #option-a { transform: translate(-105%, -150%); }
+      #option-b { transform: translate(-105%, -350%); }
+      #option-c { transform: translate(5%, -350%); }
+      #option-d { transform: translate(5%, -150%); }
+      #main-menu { transform: translate(-105%, -250%); }
+      #restart { transform: translate(5%, -250%); }
+      #correct-main-menu { transform: translate(-105%, -250%); }
+      #next-level { transform: translate(5%, -250%); }
+      #option-a.t0,
+      #option-b.t0,
+      #option-c.t0,
+      #option-d.t0 { font-size: 20px; }
+      #option-a.t1,
+      #option-b.t1,
+      #option-c.t1,
+      #option-d.t1 { font-size: 17px; }
+      #option-a.t2,
+      #option-b.t2,
+      #option-c.t2,
+      #option-d.t2 { font-size: 14px; }
+      #option-a.t3,
+      #option-b.t3,
+      #option-c.t3,
+      #option-d.t3 { font-size: 12.5px; }
+      #option-a.t4,
+      #option-b.t4,
+      #option-c.t4,
+      #option-d.t4 { font-size: 11.5px; }
+      #description-help-header.q2 { font-size: 20px; }
+      #description-help-header.q3 { font-size: 17px; }
+      @media (max-height: 560px) and (min-width: 701px) {
+        .container { height: 30vh; min-height: 110px; }
+        #option-a,
+      #option-b,
+      #option-c,
+      #option-d,
+      #main-menu,
+      #restart,
+      #correct-main-menu,
+      #next-level {
+          top: calc(50% + 168px);
+          width: 36vw;
+          height: 44px;
+        }
+        #option-a.t0,
+      #option-b.t0,
+      #option-c.t0,
+      #option-d.t0 { font-size: 15px; }
+        #option-a.t1,
+      #option-b.t1,
+      #option-c.t1,
+      #option-d.t1 { font-size: 13px; }
+        #option-a.t2,
+      #option-b.t2,
+      #option-c.t2,
+      #option-d.t2 { font-size: 11.5px; }
+        #option-a.t3,
+      #option-b.t3,
+      #option-c.t3,
+      #option-d.t3 { font-size: 10.5px; }
+        #option-a.t4,
+      #option-b.t4,
+      #option-c.t4,
+      #option-d.t4 { font-size: 9.5px; }
+        #description-help-header { font-size: 17px; padding-top: 4%; }
+        #description-help-header.q2 { font-size: 15px; }
+        #description-help-header.q3 { font-size: 13px; }
+      }
+      @media (max-width: 700px) {
+        .container { width: 92vw; height: 38vh; min-height: 170px; }
+        #description-help-header { font-size: 18px; padding-top: 6%; padding-inline: 14px; }
+        #description-help-header.q2 { font-size: 16px; }
+        #description-help-header.q3 { font-size: 14px; }
+        #option-a,
+      #option-b,
+      #option-c,
+      #option-d,
+      #main-menu,
+      #restart,
+      #correct-main-menu,
+      #next-level {
+          top: calc(50% + 255px);
+          width: 44vw;
+          height: 66px;
+          padding: 2px 6px;
+        }
+        #option-a.t0,
+      #option-b.t0,
+      #option-c.t0,
+      #option-d.t0 { font-size: 16px; }
+        #option-a.t1,
+      #option-b.t1,
+      #option-c.t1,
+      #option-d.t1 { font-size: 14px; }
+        #option-a.t2,
+      #option-b.t2,
+      #option-c.t2,
+      #option-d.t2 { font-size: 12px; }
+        #option-a.t3,
+      #option-b.t3,
+      #option-c.t3,
+      #option-d.t3 { font-size: 11px; }
+        #option-a.t4,
+      #option-b.t4,
+      #option-c.t4,
+      #option-d.t4 { font-size: 10px; }
+        #great-alert { width: 90vw; text-align: center; font-size: 16px; }
+        #alert { white-space: normal; width: 88%; text-align: center; font-size: 17px; }
+      }
+</style>
   <body spellcheck="false">
         <video autoplay muted loop>
           <source src="../../f94e4092a1b9a4129bb575bf54a88f63ba1cd3d2682777761aa1cd7ca2a69fa8.mp4" type="video/mp4" />
@@ -427,15 +582,16 @@
           </div>
     <div class="loader"></div>
     <!-- Jawaban yang benar di posisi A -->
-    <button id="option-a" class="correct" onclick="document.body.className='answered'">4/13</button>
-    <button id="option-b" class="wrong" onclick="window.location.href='./=6=false.html'">17/52</button>
-    <button id="option-c" class="wrong" onclick="window.location.href='./=6=false.html'">5/13</button>
-    <button id="option-d" class="wrong" onclick="window.location.href='./=6=false.html'">1/4</button>
+    <button id="option-a" class="correct t0" onclick="document.body.className='answered'">4/13</button>
+    <button id="option-b" class="wrong t0" onclick="window.location.href='./=6=false.html'">17/52</button>
+    <button id="option-c" class="wrong t0" onclick="window.location.href='./=6=false.html'">5/13</button>
+    <button id="option-d" class="wrong t0" onclick="window.location.href='./=6=false.html'">1/4</button>
     <!-- <button id="main-menu" class="main-menu" onclick="window.location.href='../../index.html'">Main Menu</button>
     <button id="restart" class="restart">Restart</button> -->
     <!-- <h1 id="alert" class="alert">Unfortunately, your score is 0%.</h1> -->
     <button id="correct-main-menu" class="correct-main-menu" onclick="window.location.href='../../index.html'">Main Menu</button>
     <button id="next-level" class="next-level"  onclick="window.location.href='./=7.html'">Next Level</button>
     <h1 id="great-alert" class="great-alert">Correct, the answer is 4/13</h1>
+    <div class="intro-loader"></div>
 </body>
 </html>
