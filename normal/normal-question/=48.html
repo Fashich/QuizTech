@@ -4,6 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Question 48</title>
+    <script>
+      (function (d) {
+        var h = d.documentElement, p = 0, t0 = Date.now(), sel = false, L, iv;
+        h.classList.add('js', 'memuat');
+        function set(v) {
+          p = v;
+          if (L) L.style.setProperty('--p', Math.round(v));
+        }
+        iv = setInterval(function () {
+          L = L || d.querySelector('.intro-loader');
+          if (L && !sel) set(p + (88 - p) * 0.07);
+        }, 80);
+        function buka() {
+          h.classList.add('selesai');
+          h.classList.remove('memuat');
+        }
+        function selesai() {
+          if (sel) return;
+          sel = true;
+          L = L || d.querySelector('.intro-loader');
+          var penuh = L && L.querySelector('.intro-bar');
+          var tunggu = Math.max(0, (penuh ? 700 : 150) - (Date.now() - t0));
+          setTimeout(function () {
+            clearInterval(iv);
+            set(100);
+            setTimeout(buka, penuh ? 350 : 200);
+          }, tunggu);
+        }
+        if (d.readyState === 'complete') selesai();
+        else window.addEventListener('load', selesai);
+        setTimeout(selesai, 10000);
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) buka();
+        });
+      })(document);
+    </script>
 </head>
 <style>
     * {
@@ -430,6 +466,24 @@
         0% { opacity: 1; visibility: visible; }
         99% { opacity: 0; visibility: visible; }
         100% { opacity: 0; visibility: hidden; }
+      }
+
+      /* ===== Mode JS: bar tipis mengikuti pemuatan halaman yang sebenarnya ===== */
+      html.js .intro-loader {
+        animation: none;
+        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+      }
+      html.js.selesai .intro-loader {
+        opacity: 0;
+        visibility: hidden;
+      }
+      html.js .intro-loader::before {
+        animation: none;
+        width: calc(var(--p, 0) * 1%);
+        transition: width 0.25s linear;
+      }
+      html.js.memuat body *:not(.intro-loader) {
+        animation-play-state: paused !important;
       }
 
       /* ===== Responsif: tombol ikut kotak soal, ukuran teks mengikuti panjang jawaban ===== */
