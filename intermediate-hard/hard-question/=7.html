@@ -6,22 +6,24 @@
     <title>Question 7</title>
     <script>
       (function (d) {
-        var h = d.documentElement, p = 0, t0 = Date.now(), sel = false, L, iv;
+        var h = d.documentElement, p = 0, tgt = 6, t0 = Date.now(), sel = false, L, iv;
+        var total = 0, ok = 0, siapAset = false, siapLoad = false;
         h.classList.add('js', 'memuat');
         function set(v) {
           p = v;
           if (L) L.style.setProperty('--p', Math.round(v));
         }
-        iv = setInterval(function () {
+        function maju() {
           L = L || d.querySelector('.intro-loader');
-          if (L && !sel) set(p + (88 - p) * 0.07);
-        }, 80);
+          if (L && !sel) set(p + (tgt - p) * 0.15);
+        }
+        iv = setInterval(maju, 60);
         function buka() {
           h.classList.add('selesai');
           h.classList.remove('memuat');
         }
-        function selesai() {
-          if (sel) return;
+        function cek() {
+          if (sel || !siapAset || !siapLoad) return;
           sel = true;
           L = L || d.querySelector('.intro-loader');
           var penuh = L && L.querySelector('.intro-bar');
@@ -32,9 +34,64 @@
             setTimeout(buka, penuh ? 350 : 200);
           }, tunggu);
         }
-        if (d.readyState === 'complete') selesai();
-        else window.addEventListener('load', selesai);
-        setTimeout(selesai, 10000);
+        function tandai() {
+          ok++;
+          tgt = 6 + 84 * (ok / Math.max(total, 1));
+          if (ok >= total) {
+            siapAset = true;
+            cek();
+          }
+        }
+        function kumpulAset() {
+          var u = {}, a = [], i, m, re = /url\(\s*["']?([^"')]+?)["']?\s*\)/g, st = d.querySelectorAll('style');
+          for (i = 0; i < st.length; i++) {
+            while ((m = re.exec(st[i].textContent))) {
+              if (/^data:/.test(m[1]) || !/\.(png|jpe?g|gif|webp|svg|avif)(\?|$)/i.test(m[1])) continue;
+              u[new URL(m[1], d.baseURI).href] = 1;
+            }
+          }
+          var im = d.querySelectorAll('img[src]');
+          for (i = 0; i < im.length; i++) u[im[i].src] = 1;
+          for (var k in u) a.push(k);
+          return a;
+        }
+        function mulai() {
+          var a = kumpulAset(), v = d.querySelectorAll('video'), i;
+          total = a.length + v.length;
+          if (!total) {
+            siapAset = true;
+            cek();
+            return;
+          }
+          a.forEach(function (src) {
+            var g = new Image();
+            g.onload = g.onerror = tandai;
+            g.src = src;
+          });
+          for (i = 0; i < v.length; i++) {
+            if (v[i].readyState >= 2) tandai();
+            else {
+              v[i].addEventListener('loadeddata', tandai, { once: true });
+              v[i].addEventListener('error', tandai, { once: true });
+              var sc = v[i].querySelectorAll('source');
+              if (sc.length) sc[sc.length - 1].addEventListener('error', tandai, { once: true });
+            }
+          }
+        }
+        if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', mulai);
+        else mulai();
+        if (d.readyState === 'complete') {
+          siapLoad = true;
+        } else {
+          window.addEventListener('load', function () {
+            siapLoad = true;
+            cek();
+          });
+        }
+        setTimeout(function () {
+          siapAset = siapLoad = true;
+          cek();
+        }, 10000);
         window.addEventListener('pageshow', function (e) {
           if (e.persisted) buka();
         });
@@ -612,6 +669,7 @@
       }
 </style>
   <body spellcheck="false">
+    <div class="intro-loader"></div>
         <video autoplay muted loop>
           <source src="../../f94e4092a1b9a4129bb575bf54a88f63ba1cd3d2682777761aa1cd7ca2a69fa8.mp4" type="video/mp4" />
           Your browser does not support the video tag.
@@ -646,6 +704,5 @@
     <button id="correct-main-menu" class="correct-main-menu" onclick="window.location.href='../../index.html'">Main Menu</button>
     <button id="next-level" class="next-level"  onclick="window.location.href='./=8.html'">Next Level</button>
     <h1 id="great-alert" class="great-alert">Correct, the answer is 189</h1>
-    <div class="intro-loader"></div>
 </body>
 </html>
